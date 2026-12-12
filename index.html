@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket Client: launcher e HUD para Minecraft 1.8.9</title>
+<meta name="description" content="Rocket Client é um launcher gratuito para Minecraft: Java Edition 1.8.9 com HUD personalizável, keystrokes, zoom, toggle sprint e mais.">
+<link rel="icon" href="assets/img/favicon.png">
+<style>
+@font-face { font-family: Inter; src: url(assets/fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(assets/fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #050b18; --panel: #0b1630; --line: rgba(255,255,255,.08); --text: #eaf1ff; --muted: #8fa3c8;
+  --accent: #0074fd; --accent2: #ffbe31; --cyan: #4fb3ff;
+  --grad: linear-gradient(135deg, #3a95ff, #0074fd 50%, #004dab);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 500px at 80% -10%, rgba(0,116,253,.22), transparent 60%),
+              radial-gradient(700px 400px at -10% 30%, rgba(79,179,255,.10), transparent 60%);
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* topo */
+header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(5,11,24,.75); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 800 16px Montserrat, sans-serif; letter-spacing: .18em; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.brand small { display: block; font-size: 9px; letter-spacing: .5em; color: var(--accent2); margin-top: -2px; }
+nav a { color: var(--muted); margin-left: 24px; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--text); text-decoration: none; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+.eyebrow { color: var(--accent2); font: 700 12px Montserrat, sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+h1 { font: 900 clamp(40px, 6vw, 64px)/1.05 Montserrat, sans-serif; margin: 12px 0 16px; }
+h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); font-size: 18px; max-width: 520px; }
+.cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 15px; color: #fff; }
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+.btn.primary { background: var(--grad); box-shadow: 0 10px 30px rgba(0,116,253,.35); }
+.btn.ghost { border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55); width: 100%; display: block; }
+
+/* seções */
+section { padding: 56px 0; }
+h2 { font: 800 30px Montserrat, sans-serif; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 32px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card h3 { margin: 12px 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.ic { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,116,253,.16); display: grid; place-items: center; }
+.ic svg { width: 22px; height: 22px; stroke: #7dbbff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.steps .card::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--grad); font-weight: 800; }
+
+/* textos legais */
+.legal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.legal .card h3 { margin-top: 0; font: 800 20px Montserrat, sans-serif; }
+.legal dt { font-weight: 700; margin-top: 14px; }
+.legal dd { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.updated { color: var(--muted); font-size: 13px; }
+.en { border-left: 3px solid var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, .gallery, .legal { grid-template-columns: 1fr; }
+  .grid, .steps { grid-template-columns: 1fr 1fr; }
+  nav { display: none; }
+}
+@media (max-width: 560px) { .grid, .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/img/icon.png" alt=""><span>ROCKET<small>CLIENT</small></span></a>
+    <nav>
+      <a href="#recursos">Recursos</a>
+      <a href="#prints">Prints</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#termos">Termos</a>
+      <a href="#about">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">PvP Client · Minecraft 1.8.9</div>
+      <h1><span>Rocket</span> Client</h1>
+      <p class="lead">Launcher gratuito para Minecraft: Java Edition 1.8.9, com HUD personalizável e recursos de conforto para o PvP. Leve, rápido e com a sua cara.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/igrKASSIO/rocketclient-site/releases">Baixar para Windows e Linux</a>
+        <a class="btn ghost" href="#recursos">Ver recursos</a>
+      </div>
+      <p class="note">Requer uma conta original do Minecraft: Java Edition.</p>
+    </div>
+    <img class="shot" src="assets/img/launcher-home.jpg" alt="Tela inicial do launcher Rocket Client">
+  </div>
+
+  <section id="recursos">
+    <h2>Recursos</h2>
+    <p class="sub">Tudo configurável dentro do jogo: aperte <b>Right Shift</b> para abrir o menu.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/></svg></div>
+        <h3>HUD completo</h3><p>FPS, CPS, ping, coordenadas, servidor, armadura e efeitos, cada um com posição, tamanho e cores próprios.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h10"/></svg></div>
+        <h3>Caixas do seu jeito</h3><p>Estilos, fundo, borda, cantos arredondados, seletor de cor e formato do texto editável.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="9" y="11" width="6" height="6" rx="1.5"/><rect x="15" y="11" width="6" height="6" rx="1.5"/></svg></div>
+        <h3>Keystrokes</h3><p>Teclas e cliques na tela com animação, CPS nos botões do mouse e tamanho ajustável.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></div>
+        <h3>Zoom</h3><p>Segure C para dar zoom suave, com a tecla configurável nos controles.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+        <h3>ToggleSprint</h3><p>Correr e agachar sem segurar a tecla, com o texto do status personalizável.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <h3>Mira, Fullbright e Motion Blur</h3><p>Mira personalizada com prévia, visão em lugares escuros e rastro suave na câmera.</p></div>
+    </div>
+  </section>
+
+  <section id="prints">
+    <h2>Prints</h2>
+    <p class="sub">O launcher e o menu dentro do jogo.</p>
+    <div class="gallery">
+      <figure><img class="shot" src="assets/img/ingame-settings.jpg" alt="Ajustes do módulo de FPS dentro do jogo"><figcaption>Ajustes de um mod dentro do jogo, com o fundo desfocado.</figcaption></figure>
+      <figure><img class="shot" src="assets/img/launcher-cosmetics.jpg" alt="Aba de cosméticos do launcher"><figcaption>Aba de cosméticos do launcher.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="seguranca">
+    <h2>Login seguro</h2>
+    <p class="sub">O launcher usa o login oficial da Microsoft. Sua senha nunca passa pelo Rocket Client.</p>
+    <div class="steps">
+      <div class="card"><h3>Código no launcher</h3><p>Ao clicar em Entrar, o launcher mostra um código curto.</p></div>
+      <div class="card"><h3>Login no site da Microsoft</h3><p>Você digita o código em microsoft.com/link e entra com a sua conta, no site oficial.</p></div>
+      <div class="card"><h3>Pronto para jogar</h3><p>O acesso fica salvo só no seu computador, criptografado pelo sistema.</p></div>
+    </div>
+  </section>
+
+  <section id="privacidade">
+    <div class="legal">
+      <div class="card">
+        <h3>Política de Privacidade</h3>
+        <div class="updated">Atualizada em 12 de dezembro de 2026</div>
+        <dl>
+          <dt>Quais dados usamos</dt><dd>Para abrir o Minecraft, o launcher faz login na sua conta Microsoft. O nome do jogador, o UUID e um token de acesso ficam salvos só no seu computador, criptografados pelo sistema operacional. Sua senha nunca passa pelo launcher: ela é digitada no site da Microsoft.</dd>
+          <dt>Discord</dt><dd>Se você conectar o Discord, o launcher conversa apenas com o aplicativo do Discord aberto no seu computador, para mostrar seu nome e o que você está jogando. Você pode desconectar a qualquer momento.</dd>
+          <dt>O que enviamos</dt><dd>O launcher se comunica com os serviços da Microsoft, da Mojang, do Forge e do Adoptium para fazer login e baixar o jogo e o Java. Hoje o Rocket Client não envia seus dados para servidores próprios.</dd>
+          <dt>Logs</dt><dd>Os registros de erro ficam na pasta de logs do seu computador e só saem de lá se você mesmo enviar.</dd>
+          <dt>Como apagar</dt><dd>Use "Sair da conta" no launcher para apagar o login salvo. Desinstalar o launcher e apagar a pasta .rocketclient remove todos os arquivos.</dd>
+        </dl>
+      </div>
+      <div class="card" id="termos">
+        <h3>Termos de Uso</h3>
+        <div class="updated">Atualizados em 12 de dezembro de 2026</div>
+        <dl>
+          <dt>Uso</dt><dd>O Rocket Client é gratuito para uso pessoal. Ao usar o launcher você também aceita o EULA do Minecraft e os termos da Microsoft.</dd>
+          <dt>Conta original</dt><dd>É preciso ter uma conta original do Minecraft: Java Edition. O launcher não oferece nenhuma forma de jogar sem ela.</dd>
+          <dt>Sem vantagens injustas</dt><dd>O client só traz recursos visuais e de conforto. É proibido modificá-lo para trapacear. Siga sempre as regras de cada servidor.</dd>
+          <dt>Cosméticos e assinatura</dt><dd>Itens cosméticos são apenas visuais e não dão vantagem no jogo.</dd>
+          <dt>Sem garantia</dt><dd>O software é oferecido "como está". Fazemos o possível para mantê-lo estável, mas não nos responsabilizamos por perdas causadas pelo uso.</dd>
+          <dt>Marcas</dt><dd>Rocket Client não é afiliado à Mojang Studios nem à Microsoft. Minecraft é marca da Microsoft.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="card en">
+      <h2>About Rocket Client (English)</h2>
+      <p>Rocket Client is a free desktop launcher for <b>Minecraft: Java Edition 1.8.9</b> (Windows and Linux) bundled with a Forge mod that adds HUD and quality-of-life features: FPS, CPS and ping displays, keystrokes, armor and potion status, zoom, toggle sprint, a custom crosshair, fullbright and motion blur.</p>
+      <p>Players sign in with their own Microsoft account through the official OAuth device code flow (<code>XboxLive.signin offline_access</code>). The launcher uses the Xbox Live and Minecraft Services APIs only to authenticate the player, verify game ownership, read the profile and launch the game. Tokens are stored encrypted on the player's computer and are never sent to any third-party server. A legitimate copy of Minecraft: Java Edition is required, and the client contains no cheats or features that give an unfair advantage.</p>
+      <p>Rocket Client is not affiliated with Mojang Studios or Microsoft.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rocket Client. Não afiliado à Mojang Studios nem à Microsoft. Minecraft é marca da Microsoft.</span>
+    <span><a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a> · <a href="https://github.com/igrKASSIO/rocketclient-site/releases">Downloads</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
