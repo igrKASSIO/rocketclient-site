@@ -1,4 +1,4 @@
 {
- "payload": "{\"v\":1,\"issued\":1797479487573,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":1797650719498,\"pet-mini\":null,\"aura-ember\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":1797565810141}}}",
- "sig": "SiZQaOmo1qYc1JaqK38cFrz+AmwpQUpEtTWduCibuC1iH+HXhe1hHR66SoINyXGWEGmeK2/A4XIDdl4A8DLHYQ=="
+ "payload": "{\"v\":1,\"issued\":1797479498327,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":1797650719498,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":1797565810141}}}",
+ "sig": "UmvYs01deRO5DNMjcMJddHzDq4UKl6xgPr38UZ32SufbZm/bSbQe1tcrx6rvDOGW+NTGjdKhavahk524SxoJgA=="
 }
