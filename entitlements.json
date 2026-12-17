@@ -1,4 +1,4 @@
 {
- "payload": "{\"v\":1,\"issued\":1797479504473,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":1797650719498,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":1797565810141}}}",
- "sig": "H5U2B+tOMnrjw3+18NGFqWvKrXR1lwfwwKRHCUMU3cWMIj5KMit4DX1COsE+7CqadfK2PyBQbrCZNmY5msO/RA=="
+ "payload": "{\"v\":1,\"issued\":1797521580103,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":1797650719498,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":null}}}",
+ "sig": "h9FoEq1uFZAplsLOUSgJN4XQ1DKHXP2mn7m40mIzLBEXSevOVzndVL2lm3DFLtcCoEcttsUXTZ3fu5JJYAT/+A=="
 }
