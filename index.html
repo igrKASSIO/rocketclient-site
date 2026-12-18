@@ -307,6 +307,10 @@ footer a:hover { color: var(--text); }
       <a class="card reveal" data-asset="appimage" href="https://github.com/igrKASSIO/rocketclient-site/releases/latest"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c-2 0-3 1.8-3 4 0 1.5.5 2.5-.5 4S5 14.5 5 17c0 2 1.5 3 3 3h8c1.5 0 3-1 3-3 0-2.5-2.5-4.5-3.5-6s-.5-2.5-.5-4c0-2.2-1-4-3-4z"/></svg></div><h3>Linux (AppImage)</h3><p>Funciona na maioria das distribuições <span class="size"></span></p></a>
       <a class="card reveal" data-asset="deb" href="https://github.com/igrKASSIO/rocketclient-site/releases/latest"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></div><h3>Linux (.deb)</h3><p>Ubuntu, Debian, Mint e parecidos <span class="size"></span></p></a>
     </div>
+    <div class="grid3" style="margin-top:18px">
+      <a class="card reveal" data-asset="jar" href="https://github.com/igrKASSIO/rocketclient-site/releases/latest"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></div><h3>Celular (PojavLauncher)</h3><p>No Pojav, toque em <b>Executar .jar</b> e escolha este arquivo: ele instala tudo e cria o perfil <b>Rocket Client</b>. Depois o próprio jogo avisa e atualiza. <span class="size"></span></p></a>
+      <a class="card reveal" data-asset="jar" href="https://github.com/igrKASSIO/rocketclient-site/releases/latest"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V5h8v2"/></svg></div><h3>Mod (.jar)</h3><p>Para Prism, MultiMC ou o launcher oficial: abra o .jar com dois cliques para instalar, ou coloque na pasta <b>mods</b> do Legacy Fabric 1.8.9. <span class="size"></span></p></a>
+    </div>
   </div>
 </section>
 
@@ -381,7 +385,11 @@ footer a:hover { color: var(--text); }
   const LINUX_ICON = '<path d="M12 3c-2 0-3 1.8-3 4 0 1.5.5 2.5-.5 4S5 14.5 5 17c0 2 1.5 3 3 3h8c1.5 0 3-1 3-3 0-2.5-2.5-4.5-3.5-6s-.5-2.5-.5-4c0-2.2-1-4-3-4z" fill="none" stroke="#fff" stroke-width="2"/>';
   if (os === 'linux') { label.textContent = 'Baixar para Linux'; document.getElementById('dlIcon').innerHTML = LINUX_ICON; }
   if (os === 'mac') { label.textContent = 'Baixar para Windows'; meta.innerHTML = 'O Rocket Client ainda não tem versão para Mac. Disponível para Windows e Linux.'; }
-  if (os === 'mobile') { meta.innerHTML = 'O Rocket Client é para computador (Windows e Linux). Abra esta página no PC para baixar.'; }
+  if (os === 'mobile') {
+    label.textContent = 'Baixar para celular';
+    document.getElementById('dlIcon').innerHTML = '<rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 18.5h2" stroke="#fff" stroke-width="2"/>';
+    meta.innerHTML = 'Para o <b>PojavLauncher</b>: toque em <b>Executar .jar</b> e escolha o arquivo baixado. Ele cria o perfil <b>Rocket Client</b> sozinho. Requer uma conta original do Minecraft: Java Edition.';
+  }
   document.querySelectorAll('[data-dl]').forEach((a) => a.addEventListener('click', (e) => {
     if (main.dataset.ready) { e.preventDefault(); location.href = main.href; }
   }));
@@ -391,17 +399,17 @@ footer a:hover { color: var(--text); }
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((rel) => {
       const find = (re) => (rel.assets || []).find((a) => re.test(a.name));
-      const assets = { win: find(/-win\.exe$/i), appimage: find(/\.AppImage$/i), deb: find(/\.deb$/i) };
+      const assets = { win: find(/-win\.exe$/i), appimage: find(/\.AppImage$/i), deb: find(/\.deb$/i), jar: find(/^rocketclient-[\d.]+\.jar$/i) };
       const version = String(rel.tag_name || '').replace(/^v/, '');
       const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-      const pick = os === 'linux' ? assets.appimage : assets.win;
+      const pick = os === 'linux' ? assets.appimage : os === 'mobile' ? assets.jar : assets.win;
       if (pick) {
         main.href = pick.browser_download_url; main.dataset.ready = '1';
         sub.textContent = `Versão ${version} · ${mb(pick.size)}`;
       }
       if (os === 'win' || os === 'linux') meta.innerHTML = `Versão ${version}${date ? ', publicada em ' + date : ''}. Requer uma conta original do Minecraft: Java Edition.`;
       document.getElementById('relInfo').textContent = `Versão ${version}${date ? ' · ' + date : ''}`;
-      document.querySelectorAll('#dlGrid [data-asset]').forEach((card) => {
+      document.querySelectorAll('[data-asset]').forEach((card) => {
         const a = assets[card.dataset.asset];
         if (!a) return;
         card.href = a.browser_download_url;
