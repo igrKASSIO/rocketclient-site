@@ -1,4 +1,4 @@
 {
- "payload": "{\"v\":1,\"issued\":1797640818315,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":null,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":null},\"RKT-D1Y6CE4A\":{\"rocket-plus\":null,\"pet-et\":null},\"RKT-2230ZRKW\":{\"pet-mini\":null}}}",
- "sig": "AMDPz4D9WsGtrcBwMfpOM8Qst8/+3pbH9T6vYpe0mthyD7Q7BrsNZO/PgXdSLmK9U/KvuAqvwQ0+0s1WGB5NKQ=="
+ "payload": "{\"v\":1,\"issued\":1797640835236,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":null,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":null},\"RKT-D1Y6CE4A\":{\"rocket-plus\":null,\"pet-et\":null,\"cape-cyber\":null},\"RKT-2230ZRKW\":{\"pet-mini\":null}}}",
+ "sig": "+Fo7s4YUQcTEkgMtb8i4MOkexc7fJn+FkGEY0ygRbbev5/NftigiE5NLOL/u3S1oGzLMqSV90VOMDMaND5TE/Q=="
 }
