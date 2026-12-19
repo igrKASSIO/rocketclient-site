@@ -1,4 +1,4 @@
 {
- "payload": "{\"v\":1,\"issued\":1797642173154,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":null,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":null},\"RKT-D1Y6CE4A\":{\"rocket-plus\":null,\"pet-et\":null,\"cape-cyber\":null,\"cape-sakura\":null,\"cape-tempestade\":null,\"wings-sakura\":null,\"wings-tempestade\":null,\"cape-alien\":null,\"wings-alien\":1800233101135,\"aura-alien\":null},\"RKT-2230ZRKW\":{\"pet-mini\":null}}}",
- "sig": "8S122UnFdBqJbug2ifEI4EH9azDU+jDweIWNIzEMSpGDYlTU3/gpaRVWfst9cxc8SWY1VgobY+CQlBRz27Tj5g=="
+ "payload": "{\"v\":1,\"issued\":1797645914135,\"grants\":{\"RKT-VDXPGE31\":{\"rocket-plus\":null,\"pet-mini\":null,\"aura-ember\":null,\"cape-flame\":null,\"cape-chimarrao\":null},\"RKT-A0X16WZR\":{\"rocket-plus\":null},\"RKT-D1Y6CE4A\":{\"rocket-plus\":null,\"pet-et\":null,\"cape-cyber\":null,\"cape-sakura\":null,\"cape-tempestade\":null,\"wings-sakura\":null,\"wings-tempestade\":null,\"cape-alien\":null,\"wings-alien\":1800233101135,\"aura-alien\":null},\"RKT-2230ZRKW\":{\"pet-mini\":null,\"rocket-plus\":null}}}",
+ "sig": "ZRTyKk+9hdtDOGflyC2pZ/lWTOTvTnMiKTjU4l0/vtK5ERQLZaPOZ2dpCCKnOfX4tHJ0r9pVc9wLkDxWQBRfxw=="
 }
